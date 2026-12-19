@@ -1,4 +1,4 @@
-FROM quay.io/fedora/fedora-bootc:44@sha256:03809e3b08a75aebf45d9e8c27b7d8bed726393ad2080662afa3da96f71df0e3 AS builder
+FROM quay.io/fedora/fedora-bootc:45@sha256:c1126914d97814366bc74b64dd10b919802887afa227df21647c17645e1157dd AS builder
 # https://bugzilla.redhat.com/show_bug.cgi?id=2381864
 RUN dnf upgrade -y --refresh
 RUN dnf install -y --exclude rootfiles @kde-desktop-environment @development-tools @container-management @system-tools @games && dnf clean all
