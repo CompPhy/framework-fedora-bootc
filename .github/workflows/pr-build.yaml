@@ -28,9 +28,14 @@ jobs:
       - name: Delete huge unnecessary tools folder
         run: rm -rf /opt/hostedtoolcache
 
+      # quay.io removes old digests when the tag is republished, so a pinned digest
+      # can break unrelated PRs. Test against the current tag instead.
+      - name: Use the current base image tag
+        run: sed -i -E '/^FROM /s/@sha256:[0-9a-f]{64}//' Containerfile
+
       - name: Use buildah build to create the image
         id: build-image
-        uses: redhat-actions/buildah-build@v2
+        uses: redhat-actions/buildah-build@v3
         with:
           image: ${{ env.IMAGE_NAME }}
           layers: True
