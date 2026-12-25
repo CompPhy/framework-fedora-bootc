@@ -32,6 +32,18 @@
       "matchBaseBranches": ["/^release-\\d+$/"],
       "matchUpdateTypes": ["digest"],
       "groupName": "Release branch digest updates ({{baseBranch}})"
+    },
+    {
+      "description": "Automerge GitHub Actions updates, including majors",
+      "matchManagers": ["github-actions"],
+      "minimumReleaseAge": "7 days",
+      "automerge": true
+    },
+    {
+      "description": "Never automerge a new Fedora release",
+      "matchPackageNames": ["quay.io/fedora/fedora-bootc"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
     }
   ],
   "separateMultipleMajor": true,
